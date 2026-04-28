@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MarmatConnect</string>
+
+    <string name="nav_services">Services</string>
+    <string name="nav_bookings">Bookings</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="home_greeting">Namaste! How can we help you today?</string>
+    <string name="home_title">Expert Repairs at Your Doorstep</string>
+    <string name="home_section_services">Popular Services</string>
+
+    <string name="service_plumbing">Plumbing</string>
+    <string name="service_electrical">Electrical</string>
+    <string name="service_fiber">Fiber &amp; WiFi</string>
+    <string name="service_cleaning">Home Cleaning</string>
+
+    <string name="error_loading_services">Failed to load services. Please try again.</string>
+</resources>
