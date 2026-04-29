@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/anim/slide_up_in.xml
+     New fragment slides up from 48dp below its final position
+     while fading in (combined with fade_in). -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/motion_emphasized">
+
+    <translate
+        android:duration="350"
+        android:fromYDelta="8%"
+        android:toYDelta="0%" />
+
+    <alpha
+        android:duration="250"
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0" />
+</set>

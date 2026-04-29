@@ -1,7 +1,19 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MarmatConnect" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
-    </style>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    values-night/themes.xml — INTENTIONALLY EMPTY
+    ─────────────────────────────────────────────────────────────────
+    Dark mode is disabled for this app.
+
+    AppCompatDelegate.MODE_NIGHT_NO is set in MainActivity.onCreate()
+    before super.onCreate(), which is the primary guard. This empty file
+    is a belt-and-suspenders fallback: even if the delegate call is
+    somehow skipped (e.g. process restore), there are no night-specific
+    overrides here, so Android falls back to the values/themes.xml Light
+    theme and the UI stays consistent.
+
+    Do NOT add colour, style, or flag overrides here unless you
+    intentionally re-enable dark mode in the future.
+-->
+<resources>
+    <!-- No dark-mode overrides. App is light-only. -->
 </resources>

@@ -1,17 +1,407 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+    fragment_profile.xml — Production MVP (v4 — Architecture Aligned)
+    ─────────────────────────────────────────────────────────────────────────────────
+    ARCHITECTURE CHANGE: Root is now CoordinatorLayout, matching
+    fragment_home.xml and fragment_bookings.xml exactly.
+
+    Why the NestedScrollView-as-root approach was retired:
+      1. CoordinatorLayout + AppBarLayout is the only pattern that reliably
+         dispatches insets on all API levels and OEM ROMs (MIUI, OneUI, ColorOS).
+      2. MaterialToolbar in AppBarLayout gives Profile the same chrome as
+         Home and Bookings — visually consistent across all three tabs.
+      3. The inset model is now identical to all other fragments:
+             appBarProfile    → top padding  = systemBars.top   (Java only)
+             nestedScrollProfile → bottom    = systemBars.bottom + bottomNavH (Java)
+         No more setPadding() on a MaterialCardView shell (which silently no-ops).
+
+    INSET RULE (identical across all three fragments):
+      • Root CoordinatorLayout:  fitsSystemWindows="true"   → dispatches insets
+      • AppBarLayout:            NO fitsSystemWindows        → Java owns top padding
+      • NestedScrollView:        clipToPadding="false"       → scrolls under BottomNav
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:background="?android:attr/colorBackground"
+    android:fitsSystemWindows="true">
 
-    <TextView
-        android:id="@+id/textProfileTitle"
-        android:layout_width="wrap_content"
+    <!-- ══════════════════════════════════════════════════════════════
+         APP BAR — NO fitsSystemWindows here.
+         ProfileFragment.applyWindowInsets() is the only place that
+         sets top padding = systemBars.top. Having it here too = double gap.
+    ══════════════════════════════════════════════════════════════ -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar_profile"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Profile"
-        android:textAppearance="?attr/textAppearanceHeadlineMedium"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:background="?attr/colorSurface"
+        app:liftOnScroll="true"
+        app:liftOnScrollTargetViewId="@+id/nested_scroll_profile">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar_profile"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="@string/nav_profile"
+            app:titleTextAppearance="?attr/textAppearanceTitleLarge"
+            app:contentInsetStart="@dimen/page_margin"
+            style="@style/Widget.Marmat.TopAppBar.Transparent" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         SCROLLABLE CONTENT
+         appbar_scrolling_view_behavior pushes content below AppBarLayout.
+         clipToPadding="false" lets the Logout button scroll clear of BottomNav.
+    ══════════════════════════════════════════════════════════════ -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nested_scroll_profile"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:overScrollMode="never"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/space_5">
+
+            <!-- ════════════════════════════════════════════════════
+                 PROFILE HERO CARD
+                 Tonal hero card matching the Home banner's visual language:
+                 colorPrimaryContainer background, large rounded corners,
+                 elevation shadow. Avatar lives inside scrollable content
+                 (not behind the status bar) — insets are handled by the
+                 AppBarLayout, not this card.
+            ════════════════════════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_profile_header"
+                app:cardBackgroundColor="?attr/colorPrimaryContainer"
+                app:cardCornerRadius="@dimen/corner_xxl"
+                app:cardElevation="@dimen/elevation_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/page_margin"
+                android:layout_marginBottom="@dimen/space_5">
+
+                <LinearLayout
+                    android:id="@+id/layout_profile_header_inner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:paddingTop="@dimen/space_5"
+                    android:paddingBottom="@dimen/space_6"
+                    android:paddingHorizontal="@dimen/page_margin">
+
+                    <!-- Circular avatar with primary-colour stroke ring -->
+                    <com.google.android.material.card.MaterialCardView
+                        app:cardCornerRadius="44dp"
+                        app:cardElevation="@dimen/elevation_2"
+                        app:strokeWidth="3dp"
+                        app:strokeColor="?attr/colorPrimary"
+                        android:layout_width="88dp"
+                        android:layout_height="88dp"
+                        android:layout_marginBottom="@dimen/space_4">
+
+                        <ImageView
+                            android:id="@+id/iv_avatar"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_profile"
+                            android:contentDescription="@string/cd_avatar"
+                            app:tint="?attr/colorOnPrimaryContainer" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- User name -->
+                    <TextView
+                        android:id="@+id/tv_user_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ramesh Shrestha"
+                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:textColor="?attr/colorOnPrimaryContainer" />
+
+                    <!-- Phone number -->
+                    <TextView
+                        android:id="@+id/tv_user_phone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+977 98XX XXX XXX"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorOnPrimaryContainer"
+                        android:alpha="0.75"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="@dimen/space_5" />
+
+                    <!-- Edit Profile — primary filled button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_edit_profile"
+                        style="@style/Widget.Marmat.Button.Primary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/btn_height_secondary"
+                        android:text="@string/profile_edit"
+                        android:paddingHorizontal="@dimen/space_8"
+                        app:backgroundTint="?attr/colorPrimary" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ════════════════════════════════════════════════════
+                 MENU ROWS CARD
+                 Outlined surface card, identical corner radius and stroke
+                 treatment to other cards in the app.
+            ════════════════════════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_menu_items"
+                app:cardBackgroundColor="?attr/colorSurface"
+                app:cardCornerRadius="@dimen/corner_xl"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="?attr/colorOutlineVariant"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/page_margin"
+                android:layout_marginBottom="@dimen/space_4">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Booking History -->
+                    <LinearLayout
+                        android:id="@+id/row_history"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/btn_height_primary"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/space_4"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_bookings"
+                            app:tint="?attr/colorPrimary"
+                            android:contentDescription="@null" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/space_3"
+                            android:text="@string/profile_menu_history"
+                            android:textAppearance="?attr/textAppearanceBodyLarge"
+                            android:textColor="?attr/colorOnSurface" />
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_profile"
+                            app:tint="?attr/colorOnSurfaceVariant"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dividerInsetStart="@dimen/space_12"
+                        app:dividerInsetEnd="@dimen/space_4"
+                        app:dividerColor="?attr/colorOutlineVariant" />
+
+                    <!-- Payment Methods -->
+                    <LinearLayout
+                        android:id="@+id/row_payments"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/btn_height_primary"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/space_4"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_bookings"
+                            app:tint="?attr/colorPrimary"
+                            android:contentDescription="@null" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/space_3"
+                            android:text="@string/profile_menu_payments"
+                            android:textAppearance="?attr/textAppearanceBodyLarge"
+                            android:textColor="?attr/colorOnSurface" />
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_profile"
+                            app:tint="?attr/colorOnSurfaceVariant"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dividerInsetStart="@dimen/space_12"
+                        app:dividerInsetEnd="@dimen/space_4"
+                        app:dividerColor="?attr/colorOutlineVariant" />
+
+                    <!-- Saved Addresses -->
+                    <LinearLayout
+                        android:id="@+id/row_addresses"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/btn_height_primary"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/space_4"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_home"
+                            app:tint="?attr/colorPrimary"
+                            android:contentDescription="@null" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/space_3"
+                            android:text="@string/profile_menu_addresses"
+                            android:textAppearance="?attr/textAppearanceBodyLarge"
+                            android:textColor="?attr/colorOnSurface" />
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_profile"
+                            app:tint="?attr/colorOnSurfaceVariant"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dividerInsetStart="@dimen/space_12"
+                        app:dividerInsetEnd="@dimen/space_4"
+                        app:dividerColor="?attr/colorOutlineVariant" />
+
+                    <!-- Settings -->
+                    <LinearLayout
+                        android:id="@+id/row_settings"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/btn_height_primary"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/space_4"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_profile"
+                            app:tint="?attr/colorPrimary"
+                            android:contentDescription="@null" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/space_3"
+                            android:text="@string/profile_menu_settings"
+                            android:textAppearance="?attr/textAppearanceBodyLarge"
+                            android:textColor="?attr/colorOnSurface" />
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_profile"
+                            app:tint="?attr/colorOnSurfaceVariant"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:dividerInsetStart="@dimen/space_12"
+                        app:dividerInsetEnd="@dimen/space_4"
+                        app:dividerColor="?attr/colorOutlineVariant" />
+
+                    <!-- Help & Support -->
+                    <LinearLayout
+                        android:id="@+id/row_help"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/btn_height_primary"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/space_4"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_bookings"
+                            app:tint="?attr/colorPrimary"
+                            android:contentDescription="@null" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/space_3"
+                            android:text="@string/profile_menu_help"
+                            android:textAppearance="?attr/textAppearanceBodyLarge"
+                            android:textColor="?attr/colorOnSurface" />
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_profile"
+                            app:tint="?attr/colorOnSurfaceVariant"
+                            android:contentDescription="@null" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ── App version label (subtle footer) ── -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="MarmatConnect v1.0"
+                android:textAppearance="?attr/textAppearanceLabelSmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:alpha="0.55"
+                android:layout_marginBottom="@dimen/space_3" />
+
+            <!-- ── Logout Button ── -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_logout"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/btn_height_primary"
+                android:layout_marginHorizontal="@dimen/page_margin"
+                android:layout_marginBottom="@dimen/space_8"
+                android:text="@string/profile_logout"
+                android:textColor="?attr/colorError"
+                app:strokeColor="?attr/colorError"
+                app:iconTint="?attr/colorError" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ═══════════════════════════════════════════
+         SPACING — 4dp baseline grid
+    ═══════════════════════════════════════════ -->
+    <dimen name="space_1">4dp</dimen>
+    <dimen name="space_2">8dp</dimen>
+    <dimen name="space_3">12dp</dimen>
+    <dimen name="space_4">16dp</dimen>
+    <dimen name="space_5">20dp</dimen>
+    <dimen name="space_6">24dp</dimen>
+    <dimen name="space_8">32dp</dimen>
+    <dimen name="space_10">40dp</dimen>
+    <dimen name="space_12">48dp</dimen>
+    <dimen name="space_16">64dp</dimen>
+
+    <!-- Page horizontal margin -->
+    <dimen name="page_margin">20dp</dimen>
+    <dimen name="page_margin_sm">16dp</dimen>
+
+    <!-- ═══════════════════════════════════════════
+         CORNER RADII
+    ═══════════════════════════════════════════ -->
+    <dimen name="corner_xs">4dp</dimen>
+    <dimen name="corner_sm">8dp</dimen>
+    <dimen name="corner_md">12dp</dimen>
+    <dimen name="corner_lg">16dp</dimen>
+    <dimen name="corner_xl">20dp</dimen>
+    <dimen name="corner_xxl">28dp</dimen>
+    <dimen name="corner_pill">100dp</dimen>
+
+    <!-- ═══════════════════════════════════════════
+         COMPONENT SIZES
+    ═══════════════════════════════════════════ -->
+    <!-- System bar clearances -->
+    <dimen name="status_bar_height">28dp</dimen>   <!-- fallback; real value via insets -->
+    <dimen name="nav_bar_height">48dp</dimen>
+
+    <!-- App bar -->
+    <dimen name="top_app_bar_height">64dp</dimen>
+    <dimen name="bottom_nav_height">80dp</dimen>
+
+    <!-- Cards -->
+    <dimen name="service_card_icon_size">48dp</dimen>
+    <dimen name="service_card_icon_bg_size">64dp</dimen>
+    <dimen name="hero_banner_height">160dp</dimen>
+
+    <!-- Buttons -->
+    <dimen name="btn_height_primary">52dp</dimen>
+    <dimen name="btn_height_secondary">44dp</dimen>
+
+    <!-- FAB -->
+    <dimen name="fab_size">56dp</dimen>
+
+    <!-- Avatar -->
+    <dimen name="avatar_sm">32dp</dimen>
+    <dimen name="avatar_md">48dp</dimen>
+    <dimen name="avatar_lg">72dp</dimen>
+
+    <!-- Chip -->
+    <dimen name="chip_height">32dp</dimen>
+
+    <!-- Divider -->
+    <dimen name="divider_height">1dp</dimen>
+    <dimen name="divider_inset">16dp</dimen>
+
+    <!-- ═══════════════════════════════════════════
+         ELEVATION
+    ═══════════════════════════════════════════ -->
+    <dimen name="elevation_none">0dp</dimen>
+    <dimen name="elevation_1">1dp</dimen>
+    <dimen name="elevation_2">2dp</dimen>
+    <dimen name="elevation_card">3dp</dimen>
+    <dimen name="elevation_bottom_sheet">8dp</dimen>
+    <dimen name="elevation_dialog">16dp</dimen>
+
+    <!-- ═══════════════════════════════════════════
+         ANIMATION DURATIONS (dp-equivalent in ms)
+         Reference only — applied via animator resources
+    ═══════════════════════════════════════════ -->
+    <!-- motionDurationShort1 = 150ms -->
+    <!-- motionDurationMedium2 = 300ms -->
+    <!-- motionDurationLong1  = 400ms -->
+
+</resources>

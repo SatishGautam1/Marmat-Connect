@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/anim/nav_pop_enter.xml — Fragment re-entering on back press -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/motion_emphasized">
+
+    <alpha
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0"
+        android:duration="220" />
+
+    <translate
+        android:fromXDelta="-24dp"
+        android:toXDelta="0"
+        android:duration="220" />
+
+</set>

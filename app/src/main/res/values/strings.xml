@@ -1,19 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    strings.xml — English (default)
+    ─────────────────────────────────────────────────────────────────
+    Nepali translations → copy to res/values-ne/strings.xml
+    and replace each string value with the Devanagari equivalent below.
+
+    Nepali key equivalents (for values-ne/strings.xml):
+      app_name            → "मर्मत कनेक्ट"
+      home_greeting       → "नमस्ते! हामी कसरी मद्दत गर्न सक्छौं?"
+      home_title          → "विशेषज्ञ मर्मत\nआपको ढोकामा"
+      home_section_services → "लोकप्रिय सेवाहरू"
+      home_see_all        → "सबै हेर्नुहोस्"
+      home_search_hint    → "सेवाहरू खोज्नुहोस्…"
+      home_location_label → "काठमाडौं, नेपाल"
+      service_plumbing    → "प्लम्बिङ"
+      service_electrical  → "विद्युतीय"
+      service_fiber       → "फाइबर र WiFi"
+      service_cleaning    → "घर सफाई"
+      service_carpenter   → "काठ काम"
+      service_painting    → "रंगाई"
+      bookings_title      → "मेरा बुकिङहरू"
+      bookings_empty_title → "कुनै सक्रिय बुकिङ छैन"
+      bookings_empty_subtitle → "तपाईंको मर्मत इतिहास यहाँ देखिनेछ।"
+      bookings_cta        → "सेवा बुक गर्नुहोस्"
+      profile_title       → "प्रोफाइल"
+      profile_edit        → "प्रोफाइल सम्पादन गर्नुहोस्"
+      profile_logout      → "लग आउट"
+-->
 <resources>
     <string name="app_name">MarmatConnect</string>
 
+    <!-- ─── Navigation ─── -->
     <string name="nav_services">Services</string>
     <string name="nav_bookings">Bookings</string>
     <string name="nav_profile">Profile</string>
 
-    <string name="home_greeting">Namaste! How can we help you today?</string>
-    <string name="home_title">Expert Repairs at Your Doorstep</string>
+    <!-- ─── Home Screen ─── -->
+    <string name="home_greeting">Namaste! How can we help you?</string>
+    <string name="home_title">Expert Repairs\nat Your Doorstep</string>
     <string name="home_section_services">Popular Services</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_search_hint">Search services…</string>
+    <string name="home_location_label">Kathmandu, Nepal</string>
+    <string name="home_promo_badge">OFFER</string>
+    <string name="home_promo_text">10% OFF your first booking</string>
 
+    <!-- ─── Service Names ─── -->
     <string name="service_plumbing">Plumbing</string>
     <string name="service_electrical">Electrical</string>
     <string name="service_fiber">Fiber &amp; WiFi</string>
     <string name="service_cleaning">Home Cleaning</string>
+    <string name="service_carpenter">Carpentry</string>
+    <string name="service_painting">Painting</string>
+    <string name="service_ac_repair">AC Repair</string>
+    <string name="service_pest_control">Pest Control</string>
 
-    <string name="error_loading_services">Failed to load services. Please try again.</string>
+    <!-- ─── Service Descriptions ─── -->
+    <string name="desc_plumbing">Pipe repairs, leak fixes &amp; drain cleaning</string>
+    <string name="desc_electrical">Wiring, circuit breakers &amp; appliance fitting</string>
+    <string name="desc_fiber">ISP setup, router config &amp; LAN cabling</string>
+    <string name="desc_cleaning">Full-home clean, sofa wash &amp; pest control</string>
+    <string name="desc_carpentry">Custom furniture, repairs &amp; door fitting</string>
+    <string name="desc_painting">Interior &amp; exterior painting, wall texture</string>
+    <string name="desc_ac_repair">Split &amp; window AC servicing, gas refill</string>
+    <string name="desc_pest_control">Termite, cockroach &amp; rodent treatment</string>
+
+    <!-- ─── Price Prefix ─── -->
+    <string name="price_from">From %s</string>
+
+    <!-- ─── Bookings ─── -->
+    <string name="bookings_title">My Bookings</string>
+    <string name="bookings_empty_title">No Active Bookings</string>
+    <string name="bookings_empty_subtitle">Your repair history will appear here once you book a service.</string>
+    <string name="bookings_cta">Book a Service</string>
+    <string name="bookings_status_pending">Pending Confirmation</string>
+    <string name="bookings_status_confirmed">Confirmed</string>
+    <string name="bookings_status_in_progress">In Progress</string>
+    <string name="bookings_status_completed">Completed</string>
+    <string name="bookings_status_cancelled">Cancelled</string>
+
+    <!-- ─── Profile ─── -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_menu_history">Booking History</string>
+    <string name="profile_menu_payments">Payment Methods</string>
+    <string name="profile_menu_addresses">Saved Addresses</string>
+    <string name="profile_menu_settings">Settings</string>
+    <string name="profile_menu_help">Help &amp; Support</string>
+    <string name="profile_logout">Log Out</string>
+    <string name="profile_logout_confirm_title">Log Out</string>
+    <string name="profile_logout_confirm_message">Are you sure you want to log out of MarmatConnect?</string>
+
+    <!-- ─── SOS Emergency ─── -->
+    <string name="sos_title">🚨 SOS Emergency Mode</string>
+    <string name="sos_message">Call our emergency repair hotline?\n\n+977 1-MARMAT (627628)\n\nAvailable 24/7 for urgent repairs.</string>
+    <string name="sos_call_now">Call Now</string>
+
+    <!-- ─── General Actions ─── -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_book">Book</string>
+    <string name="action_call">Call</string>
+
+    <!-- ─── States / Errors ─── -->
+    <string name="loading">Loading…</string>
+    <string name="error_loading">Failed to load. Please try again.</string>
+    <string name="error_network">No internet connection.</string>
+    <string name="coming_soon">Coming soon!</string>
+
+    <!-- ─── Accessibility Content Descriptions ─── -->
+    <string name="cd_back">Go back</string>
+    <string name="cd_service_icon">%1$s service icon</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_avatar">User profile photo</string>
+    <string name="cd_sos_fab">Emergency SOS button</string>
+    <string name="cd_chevron_right">Navigate to next screen</string>
+
 </resources>

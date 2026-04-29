@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/interpolator/motion_emphasized.xml
+    Material 3 "Emphasized" easing curve — matches the
+    cubic-bezier(0.2, 0, 0, 1.0) spec for spatial animations.
+-->
+<pathInterpolator
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:controlX1="0.2"
+    android:controlY1="0.0"
+    android:controlX2="0.0"
+    android:controlY2="1.0" />

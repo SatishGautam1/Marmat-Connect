@@ -1,43 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_main.xml — Production MVP (System UI Fixed v2)
+    ─────────────────────────────────────────────────────────────────
+    KEY FIX: android:fitsSystemWindows="false" removed from root.
+    The default is already false — explicitly setting it was blocking
+    inset dispatch to child fragments on some API levels and MIUI/OEM ROMs.
+
+    Each fragment's root view has fitsSystemWindows="true" so the OS
+    dispatches insets into each fragment independently. MainActivity's
+    applyWindowInsets() then applies the nav bar padding to BottomNav
+    and adjusts the FAB margin — these are the only views in this layout
+    that need inset awareness.
+-->
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/coordinator_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface">
+    android:background="?android:attr/colorBackground">
 
-    <!-- Top App Bar -->
-    <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/appBarLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:liftOnScroll="true">
-
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:title="Marmat-Connect"
-            app:titleTextColor="?attr/colorOnPrimary"
-            android:background="?attr/colorPrimary" />
-
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <!-- Fragment container -->
+    <!-- Full-screen fragment host; each fragment manages its own insets -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragment_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        android:layout_height="match_parent" />
 
-    <!-- M3 Bottom Navigation -->
+    <!--
+        M3 Bottom Navigation.
+        Bottom padding applied in Java via WindowInsets (navigation bar height).
+        backgroundTint = colorSurface provides the visual "floor" when nav bar
+        is transparent — no naked content shows through underneath.
+    -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navigation"
+        style="@style/Widget.Marmat.BottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         app:menu="@menu/bottom_nav_menu"
-        app:labelVisibilityMode="labeled"
-        style="@style/Widget.Material3.BottomNavigationView" />
+        app:labelVisibilityMode="labeled" />
+
+    <!--
+        SOS Emergency FAB.
+        Bottom margin set in Java to (nav bar inset + bottom_nav_height + space_4).
+        The 96dp static value is intentionally removed — it breaks on gesture nav
+        (nav bar = 0dp) and on tall nav bars (nav bar > 48dp).
+    -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fab_sos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="@dimen/page_margin"
+        android:layout_marginBottom="@dimen/space_4"
+        android:text="SOS"
+        android:textColor="@color/white"
+        android:contentDescription="@string/cd_sos_fab"
+        app:backgroundTint="@color/sos_red"
+        app:icon="@drawable/ic_sos"
+        app:iconTint="@color/white"
+        app:elevation="6dp"
+        app:shapeAppearance="@style/Shape.Marmat.Large" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

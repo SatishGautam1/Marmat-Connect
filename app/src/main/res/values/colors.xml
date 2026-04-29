@@ -1,25 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand palette (extracted from themes.xml documentation) -->
     <color name="marmat_blue">#1E40AF</color>
-    <color name="marmat_blue_dark">#1E3A8A</color>
+    <color name="marmat_blue_container">#DBEAFE</color>
+    <color name="marmat_blue_on_container">#1E3A8A</color>
+
     <color name="amber_action">#F59E0B</color>
+    <color name="amber_on">#FFFFFF</color>
+    <color name="amber_container">#FEF3C7</color>
+    <color name="amber_on_container">#92400E</color>
+
     <color name="tech_teal">#0D9488</color>
+    <color name="teal_container">#CCFBF1</color>
+    <color name="teal_on_container">#115E59</color>
+
     <color name="sos_red">#DC2626</color>
+    <color name="sos_red_container">#FEE2E2</color>
+    <color name="sos_red_on_container">#991B1B</color>
 
-    <color name="colorPrimary">@color/marmat_blue</color>
-    <color name="colorOnPrimary">#FFFFFF</color>
-    <color name="colorPrimaryContainer">#D7E2FF</color>
-    <color name="colorOnPrimaryContainer">#001A40</color>
+    <!-- Neutral system -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="color_background">#F8FAFC</color>
+    <color name="color_surface">#FFFFFF</color>
+    <color name="color_on_surface">#0F172A</color>
+    <color name="color_surface_variant">#F1F5F9</color>
+    <color name="color_on_surface_variant">#475569</color>
+    <color name="color_surface_container">#F1F5F9</color>
+    <color name="color_surface_container_high">#E2E8F0</color>
+    <color name="color_surface_container_highest">#CBD5E1</color>
+    <color name="color_outline">#94A3B8</color>
+    <color name="color_outline_variant">#E2E8F0</color>
 
-    <color name="colorSecondary">@color/amber_action</color>
-    <color name="colorOnSecondary">#000000</color>
+    <!-- UI Elements -->
+    <color name="rating_star">#FBBF24</color>
 
-    <color name="colorSurface">#F8FAFC</color>
-    <color name="colorOnSurface">#0F172A</color>
-    <color name="colorOutline">#94A3B8</color>
-
-    <color name="text_primary">#0F172A</color>
-    <color name="text_secondary">#475569</color>
-    <color name="outline">#94A3B8</color>
-
+    <!-- Service Category Containers (M3 light tones) -->
+    <color name="cat_plumbing_container">#DBEAFE</color>  <!-- Light blue -->
+    <color name="cat_electrical_container">#FEF3C7</color> <!-- Light amber -->
+    <color name="cat_fiber_container">#CCFBF1</color>      <!-- Light teal -->
+    <color name="cat_cleaning_container">#F3E8FF</color>   <!-- Light purple -->
+    <color name="cat_carpentry_container">#FFEDD5</color> <!-- Light orange/brown -->
+    <color name="cat_painting_container">#DCFCE7</color>   <!-- Light green -->
 </resources>
